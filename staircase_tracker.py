@@ -133,10 +133,8 @@ UNTESTED = [
     ("short", "U8", "Grey", "Green", "Grey", "Green"),
     ("long", "U10", "Green", "Green", "Grey", "Orange"),
     ("short", "U9", "Orange", "Orange", "Grey", "Green"),
-    ("short", "U12", "Green", "Red", "Orange", "Grey"),
     ("long", "U13", "Orange", "Cyan", "Green", "Grey"),
     ("long", "U14", "Green", "Orange", "Cyan", "Green"),
-    ("short", "U15", "Cyan", "Cyan", "Cyan", "Green"),
 ]
 UNOTES = {
     ("long", "U1"): f"{LABELS[0]} Cyan, {LABELS[1]} Cyan, {LABELS[2]} Cyan → Green",
@@ -158,11 +156,8 @@ BLOCK_EXEMPT = SR.BLOCK_EXEMPT | {("long", "U10")}   # shared set plus the track
 # sit unnoticed. Removed for being impossible or clashing with a main setup: their numbers are retired, not reused.
 CLAUDE_PICKS = [
     ("short", "U1*", "Red", "Red", "Red", "Orange"),
-    ("short", "U2*", "Red", "Red", "Orange", "Grey"),
     ("short", "U3*", "Orange", "Orange", "Red", "Orange"),
-    ("short", "U4*", "Grey", "Orange", "Red", "Orange"),
     ("short", "U5*", "Grey", "Orange", "Orange", "Grey"),
-    ("short", "U6*", "Cyan", "Orange", "Orange", "Grey"),
     ("long", "U5*", "Red", "Green", "Green", "Grey"),
     ("long", "U6*", "Grey", "Green", "Cyan", "Green"),
     ("long", "U7*", "Grey", "Green", "Green", "Grey"),
