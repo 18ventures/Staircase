@@ -131,7 +131,6 @@ UNTESTED = [
     ("short", "U8", "Grey", "Green", "Grey", "Green"),
     ("long", "U10", "Green", "Green", "Grey", "Orange"),
     ("short", "U9", "Orange", "Orange", "Grey", "Green"),
-    ("long", "U13", "Orange", "Cyan", "Green", "Grey"),
     ("long", "U14", "Green", "Orange", "Cyan", "Green"),
 ]
 UNOTES = {
@@ -153,7 +152,6 @@ BLOCK_EXEMPT = SR.BLOCK_EXEMPT | {("long", "U10")}   # shared set plus the track
 # "*" setups: Claude-picked. Every sensible leftover state (30m on the trade's side, the usual 5m turn), so a good one doesn't
 # sit unnoticed. Removed for being impossible or clashing with a main setup: their numbers are retired, not reused.
 CLAUDE_PICKS = [
-    ("short", "U1*", "Red", "Red", "Red", "Orange"),
     ("short", "U3*", "Orange", "Orange", "Red", "Orange"),
     ("short", "U5*", "Grey", "Orange", "Orange", "Grey"),
     ("long", "U8*", "Green", "Green", "Cyan", "Green"),

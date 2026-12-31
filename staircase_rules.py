@@ -15,26 +15,21 @@ def _env(name, default):
 
 # (direction, letter, slow colour, mid colour, fast colour BEFORE, fast colour NOW)
 RULES = [
-    ("short", "A++", "Red",    "Orange", "Red",    "Orange"),
     ("short", "B", "Red",    "Orange", "Orange", "Grey"),
     ("short", "A+", "Orange", "Red",    "Red",    "Orange"),
     ("short", "D", "Green",  "Green",  "Orange", "Grey"),
     ("long",  "A++", "Cyan",   "Green",  "Cyan",   "Green"),
-    ("long",  "B", "Cyan",   "Green",  "Green",  "Grey"),
     ("long",  "A+", "Green",  "Cyan",   "Cyan",   "Green"),
     ("long",  "B+", "Green",  "Cyan",   "Green",  "Grey"),
     ("long",  "D", "Orange", "Orange", "Green",  "Grey"),
     ("short", "E", "Green",  "Green",  "Green",  "Grey"),
     ("short", "F", "Orange", "Orange", "Orange", "Orange"),
-    ("short", "K", "Green",  "Red",    "Red",    "Orange"),
     ("short", "L", "Green",  "Orange", "Orange", "Grey"),
     ("short", "M", "Green",  "Green",  "Grey",   "Green"),
     ("long",  "M", "Orange", "Orange", "Grey",   "Orange"),
-    ("long",  "K", "Orange", "Cyan",   "Cyan",   "Green"),
     ("long",  "L", "Orange", "Green",  "Green",  "Grey"),
     ("long",  "F", "Green",  "Green",  "Green",  "Green"),
     ("long",  "E", "Orange", "Orange", "Orange", "Grey"),
-    ("short", "J", "Orange", "Orange", "Green",  "Cyan"),
     ("long",  "Q", "Green",  "Green",  "Green",  "Orange"),   # a state: 4H Green, 30m Green, 5m Orange, longs only when the 5m WPR is deep (see STATE_WPR)
     ("short", "Q", "Green",  "Green",  "Green",  "Orange"),   # the same state for shorts, only when the 5m WPR is stretched
     ("long",  "O", "Green",  "Green",  "Green",  "Orange"),   # a state (like F), the 5m "before" colour does not matter
