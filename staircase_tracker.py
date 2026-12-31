@@ -128,8 +128,6 @@ for _d, _L, _h, _m, _p, _l in RULES:   # tag each setup with its 4H/30m family s
 # (direction, id, slow colour, mid colour, fast colour BEFORE, fast colour NOW)
 UNTESTED = [
     ("long", "U1", "Cyan", "Cyan", "Cyan", "Green"),
-    ("long", "U2", "Cyan", "Cyan", "Grey", "Orange"),
-    ("long", "U4", "Grey", "Orange", "Grey", "Orange"),
     ("short", "U8", "Grey", "Green", "Grey", "Green"),
     ("long", "U10", "Green", "Green", "Grey", "Orange"),
     ("short", "U9", "Orange", "Orange", "Grey", "Green"),
