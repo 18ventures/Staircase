@@ -186,6 +186,8 @@ def hidden(e):
     """Entries that are never shown or counted: logged on a skipped day, or a setup that fired with a Grey 30m."""
     if skipday(e["t"]):
         return True
+    if e.get("kind") == "align":
+        return True      # alignments are no longer tracked: old ones stay saved but are not shown or counted
     if len(e.get("cols", [])) > 2 and ((e.get("key") == "short_D" and e["cols"][2] != "Orange") or (e.get("key") == "long_D" and e["cols"][2] != "Green")):
         return True      # an earlier draft of Short D (5m Green to Grey) that was never meant to run
     return DROP_MID_GREY and e.get("kind") in ("setup", "untested") and len(e.get("cols", [])) > 1 and e["cols"][1] == "Grey"
@@ -247,7 +249,7 @@ def last_used(key, cols):
     return _fmt_day(best) if best else None
 
 
-ALIGN_COLOURS = ["Red", "Orange", "Green", "Cyan"]   # all three timeframes the same colour (Grey excluded)
+ALIGN_COLOURS = []   # all-same-colour alignments switched off (31 Dec 2026). Was ["Red", "Orange", "Green", "Cyan"]
 ALIGN_DIR = {"Red": "short", "Orange": "short", "Green": "long", "Cyan": "long"}   # the trade each alignment represents
 
 
@@ -1762,7 +1764,7 @@ a.out{color:#8b90a0;font-size:12px;text-decoration:underline;cursor:pointer}
 </div>
 <div id="app" style="display:none">
 <div class="top"><b>BTC</b><span class="mut" id="meta">connecting…</span></div>
-<div class="tabs"><button class="on" data-t="live">Live</button><button data-t="setups">Setups</button><button data-t="align">Aligned</button><button data-t="untested">Untested</button><button data-t="mid">Midline</button><button data-t="wpr">WPR</button><button data-t="insights">Insights</button><button data-t="board">Board</button><button data-t="blocked">Blocked</button><button data-t="weekly">Weekly</button></div>
+<div class="tabs"><button class="on" data-t="live">Live</button><button data-t="setups">Setups</button><button data-t="untested">Untested</button><button data-t="mid">Midline</button><button data-t="wpr">WPR</button><button data-t="insights">Insights</button><button data-t="board">Board</button><button data-t="blocked">Blocked</button><button data-t="weekly">Weekly</button></div>
 <div id="tab_live">
 <div id="m30note"></div>
 <div class="card" id="chips"><div class="empty">Loading…</div></div>
@@ -1942,10 +1944,9 @@ function render(d){
  }
  const letters=dir=>(d.rules||[]).filter(r=>r.direction===dir).map(r=>r.letter);
  const cell=(kk,bg,txt,n)=>`<div onclick="setHf('${kk}')" style="display:flex;align-items:center;gap:4px;cursor:pointer;opacity:${n?1:.4};border-radius:8px;padding:1px 2px;${window._hf===kk?'outline:2px solid #e6e8ef;outline-offset:1px;':''}"><span class="b" style="background:${bg};margin:0">${txt}</span><b style="font-size:15px">${n}</b></div>`;
- $('counts').innerHTML=['short','long'].map(dir=>`<div class="mut" style="font-weight:600;margin:6px 0 2px">${dir==='short'?'Shorts':'Longs'}</div>`+HTF_ORDER.map(c=>({c,rs:(d.rules||[]).filter(r=>r.direction===dir&&r.h===c)})).filter(g=>g.rs.length).map(({c,rs})=>`<div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin:3px 0"><span style="display:flex;align-items:center;gap:4px;min-width:62px"><span class="mut" style="font-size:11px">${(d.tfs||['4H'])[0]}</span><span class="pc" style="background:${CH[c]};padding:1px 7px;font-size:11px;line-height:1.5">${c}</span></span>${rs.map(r=>cell(dir+'_'+r.letter,SC[dir+'_'+r.letter]||(dir==='short'?'#fca5a5':'#86efac'),(dir==='short'?'S':'L')+' '+r.letter,(d.counts||{})[dir+'_'+r.letter]||0)).join('')}</div>`).join('')).join('')
-  +`<div class="mut" style="font-weight:600;margin:8px 0 2px">All three the same</div><div style="display:flex;flex-wrap:wrap;gap:4px 10px">${(d.align_colours||[]).map(c=>cell('align_'+c,CH[c],c,(d.counts||{})['align_'+c]||0)).join('')}</div>`;
+ $('counts').innerHTML=['short','long'].map(dir=>`<div class="mut" style="font-weight:600;margin:6px 0 2px">${dir==='short'?'Shorts':'Longs'}</div>`+HTF_ORDER.map(c=>({c,rs:(d.rules||[]).filter(r=>r.direction===dir&&r.h===c)})).filter(g=>g.rs.length).map(({c,rs})=>`<div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin:3px 0"><span style="display:flex;align-items:center;gap:4px;min-width:62px"><span class="mut" style="font-size:11px">${(d.tfs||['4H'])[0]}</span><span class="pc" style="background:${CH[c]};padding:1px 7px;font-size:11px;line-height:1.5">${c}</span></span>${rs.map(r=>cell(dir+'_'+r.letter,SC[dir+'_'+r.letter]||(dir==='short'?'#fca5a5':'#86efac'),(dir==='short'?'S':'L')+' '+r.letter,(d.counts||{})[dir+'_'+r.letter]||0)).join('')}</div>`).join('')).join('');
  const tp=d.tpsl||[0.45,0.33],stt=d.stats||{};
- const ov=['short','long'].map(dir=>{const g=k=>(stt[k]||{})[dir],x=g('_'+dir),a=g('_'+dir+'_setup'),b=g('_'+dir+'_align'),nm=dir==='short'?'Shorts':'Longs';const xo=(d.stats_off||{})['_'+dir];const xoo=xo&&xo[dir];const offLine=xoo&&(xoo.n||xoo.open)?`<div class="mut" style="margin-top:8px">${dir==='short'?'Shorts below the midline (off-zone, kept separate)':'Longs above the midline (off-zone, kept separate)'}: ${xoo.n?cnt(xoo)+' · avg '+sg(xoo.r)+'R':'none done yet'}${xoo.open?' · '+xoo.open+' open':''}</div>`:'';if(!(x&&x.n))return offLine||null;const sub=(t,y)=>y&&y.n?`<div class="mut" style="margin-top:2px;padding-left:10px">${t}: ${cnt(y)} · avg ${sg(y.r)}R</div>`:'';return `<b>${nm}, every trigger (setups + alignments): ${cnt(x)} · avg ${sg(x.r)}R</b>`+sub('Setups only',a)+offLine}).filter(Boolean);
+ const ov=['short','long'].map(dir=>{const g=k=>(stt[k]||{})[dir],x=g('_'+dir),a=g('_'+dir+'_setup'),b=g('_'+dir+'_align'),nm=dir==='short'?'Shorts':'Longs';const xo=(d.stats_off||{})['_'+dir];const xoo=xo&&xo[dir];const offLine=xoo&&(xoo.n||xoo.open)?`<div class="mut" style="margin-top:8px">${dir==='short'?'Shorts below the midline (off-zone, kept separate)':'Longs above the midline (off-zone, kept separate)'}: ${xoo.n?cnt(xoo)+' · avg '+sg(xoo.r)+'R':'none done yet'}${xoo.open?' · '+xoo.open+' open':''}</div>`:'';if(!(x&&x.n))return offLine||null;const sub=(t,y)=>y&&y.n?`<div class="mut" style="margin-top:2px;padding-left:10px">${t}: ${cnt(y)} · avg ${sg(y.r)}R</div>`:'';return `<b>${nm}, every setup: ${cnt(x)} · avg ${sg(x.r)}R</b>`+offLine}).filter(Boolean);
  const hfSum=window._hf?(()=>{const hf=window._hf,sd=hf.startsWith('align_')?(d.align_dir||{})[hf.slice(6)]:hf.split('_')[0];
   const line=(t,y)=>y&&(y.n||y.open)?`<div class="mut" style="margin-top:6px">${t}: ${y.n?cnt(y)+' · avg '+sg(y.r)+'R · total '+sg(Math.round(y.r*y.n*100)/100)+'R':'none done yet'}${y.open?' · '+y.open+' open':''}</div>`:'';
   const cur=((d.stats||{})[hf]||{})[sd],off=((d.stats_off||{})[hf]||{})[sd],old=((d.stats_old||{})[hf]||{})[sd];
