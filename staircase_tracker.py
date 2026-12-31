@@ -158,9 +158,6 @@ CLAUDE_PICKS = [
     ("short", "U1*", "Red", "Red", "Red", "Orange"),
     ("short", "U3*", "Orange", "Orange", "Red", "Orange"),
     ("short", "U5*", "Grey", "Orange", "Orange", "Grey"),
-    ("long", "U5*", "Red", "Green", "Green", "Grey"),
-    ("long", "U6*", "Grey", "Green", "Cyan", "Green"),
-    ("long", "U7*", "Grey", "Green", "Green", "Grey"),
     ("long", "U8*", "Green", "Green", "Cyan", "Green"),
     ("long", "U9*", "Cyan", "Cyan", "Green", "Grey"),
 ]

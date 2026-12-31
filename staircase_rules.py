@@ -30,18 +30,13 @@ RULES = [
     ("short", "L", "Green",  "Orange", "Orange", "Grey"),
     ("short", "M", "Green",  "Green",  "Grey",   "Green"),
     ("long",  "M", "Orange", "Orange", "Grey",   "Orange"),
-    ("long",  "N", "Red",    "Orange", "Grey",   "Green"),
     ("long",  "K", "Orange", "Cyan",   "Cyan",   "Green"),
     ("long",  "L", "Orange", "Green",  "Green",  "Grey"),
     ("long",  "F", "Green",  "Green",  "Green",  "Green"),
     ("long",  "E", "Orange", "Orange", "Orange", "Grey"),
-    ("long",  "G", "Red",    "Green",  "Cyan",   "Green"),
-    ("long",  "H", "Red",    "Green",  "Grey",   "Orange"),
-    ("long",  "J", "Green",  "Green",  "Red",    "Orange"),
     ("short", "J", "Orange", "Orange", "Green",  "Cyan"),
     ("long",  "Q", "Green",  "Green",  "Green",  "Orange"),   # a state: 4H Green, 30m Green, 5m Orange, longs only when the 5m WPR is deep (see STATE_WPR)
     ("short", "Q", "Green",  "Green",  "Green",  "Orange"),   # the same state for shorts, only when the 5m WPR is stretched
-    ("long",  "P", "Red",    "Orange", "Green",  "Grey"),   # the colour mirror of Short P (Long N is the mirror of Short N)
     ("long",  "O", "Green",  "Green",  "Green",  "Orange"),   # a state (like F), the 5m "before" colour does not matter
     ("long",  "FV2", "Green", "Green", "Green",  "Green"),
     ("short", "V1", "Green", "Orange", "Orange", "Orange"),   # a state plus a WPR cross (see WPR5_CROSS_DOWN): the 5m stays Orange
